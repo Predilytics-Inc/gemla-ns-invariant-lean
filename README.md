@@ -1,25 +1,26 @@
-# GEMLA–NS — Public Lean 4 Proof Archive
+# GEMLA–NS — Lean 4 Proof Archive
 
-This repository publishes the GEMLA Navier–Stokes invariant program's **Lean source files** for independent review. The proof source is maintained by **Predilytics Inc.** It is a source-only mirror of selected materials from a separate research repository; the research repository itself is not required to be made public.
+This public repository contains Lean 4 formalizations developed in the **GEMLA Navier–Stokes transport-invariant research program** and maintained by **Predilytics Inc.** The source files are provided for mathematical inspection, theorem-level auditing, and reproducibility testing.
 
-**Current public source snapshot:** [`Predilytics-Inc/gemla-ns-invariant-lean`](https://github.com/Predilytics-Inc/gemla-ns-invariant-lean), `main` (74 `.lean` files at the time this release configuration was prepared, December 2026). Cite a *specific public commit SHA* for reproducible use.
+**Repository:** [Predilytics-Inc/gemla-ns-invariant-lean](https://github.com/Predilytics-Inc/gemla-ns-invariant-lean)  
+**Source snapshot:** 74 Lean modules in `lean/GEMLANS/` (December 2026). For reproducible citations, use the exact Git commit rather than the moving `main` branch.
 
-## What the mathematics covers
+## Mathematical scope
 
-These are construction-specific results about quantities derived from selected *forced, three-dimensional incompressible Navier–Stokes* flows. They are **not** a proof of the unforced Millennium Prize Problem, and they are **not** a universal transport invariant for arbitrary flows.
+The formalized results concern selected **three-dimensional incompressible Navier–Stokes constructions with smooth external forcing**. They study a dimensionless mixed transport ratio formed from an axial reference velocity, a radial curvature length, and an axial length defined through velocity superlevel geometry. Related modules study the extent of a connected three-dimensional superlevel feature and level-averaged convergence.
 
-| Proof family | Example Lean module | Scope |
+| Result family | Representative modules | Formalization scope |
 |---|---|---|
-| Mixed curvature / axial-superlevel transport ratio | `GEMLANS.CorrectionsBridge` | Positive finite terminal-time ratio for the selected original construction, based on upstream field-specific properties |
-| One evolving three-dimensional superlevel feature | `GEMLANS.RawFeatureBridge`, `GEMLANS.SingleFeatureLimitBridge` | Component size bounds and generic-level convergence, with the stated restrictions on levels |
-| Level-averaged feature convergence | `GEMLANS.LevelAverageBridge` | Averaging over the registered threshold band; does not automatically yield convergence at each individual level |
-| Lei–Ren simplified-construction bridge | `GEMLANS.LeiRenAxisBridge` | Conditional theorem from published axis/core, support and regularity hypotheses; the *entire* Lei–Ren existence proof is **not** formalized here |
+| Selected-field mixed ratio | `CorrectionsBridge`, `MixedRatioBridge`, `SelectedCurvatureBridge` | Convergence to a positive finite limit for the selected original construction, relying on the pinned upstream formalization |
+| Three-dimensional single-feature geometry | `RawFeatureBridge`, `SingleFeatureLimitBridge` | Feature extent bounds and convergence for levels outside a stated exceptional set; does not prove convergence at every preselected level |
+| Level-averaged feature transport | `LevelAverageBridge` | Convergence of specified level averages over a fixed threshold band; does not imply pointwise convergence at each level |
+| Lei–Ren construction | `LeiRenAxisBridge` | Conditional mixed-ratio theorem, positivity of the limiting radial slope, and a field-observable bridge from explicitly stated exact-core/axis hypotheses |
 
-The precise formal claims are those in the checked Lean declarations, **including all hypotheses**. Documentation and paper statements are not substitutes for examining the theorem signatures.
+**Claim boundaries:** These results are construction-specific. They do **not** solve the unforced Navier–Stokes Millennium Prize Problem, establish a universal invariant for all Navier–Stokes flows, or formalize the full existence proof in the Lei–Ren paper. In the Lei–Ren bridge, published analytic statements enter as **hypotheses**, not as theorems proved from first principles in this repository.
 
-## File layout and imports
+The authoritative statement of each result is its Lean declaration **together with its complete list of assumptions**.
 
-The Lean source modules import names such as `GEMLANS.CorrectionsBridge` and `GEMLANS.LeiRenAxisBridge`. Their matching on-disk layout for the supplied Lake configuration is:
+## Repository layout
 
 ```text
 .
@@ -27,76 +28,80 @@ The Lean source modules import names such as `GEMLANS.CorrectionsBridge` and `GE
 ├── LICENSE
 ├── lean-toolchain
 ├── lakefile.toml
-├── lake-manifest.json         # generated by lake update; commit once verified
-├── prepare-public-proof.ps1
-└── lean/
-    └── GEMLANS/
-        ├── CorrectionsBridge.lean
-        ├── LeiRenAxisBridge.lean
-        ├── LevelAverageBridge.lean
-        └── ... (other Lean modules)
+├── lean/
+│   └── GEMLANS/
+│       ├── CorrectionsBridge.lean
+│       ├── LeiRenAxisBridge.lean
+│       ├── LevelAverageBridge.lean
+│       ├── SingleFeatureLimitBridge.lean
+│       └── ... other GEMLA modules
+└── lake-manifest.json        # generated by Lake when dependencies are resolved
 ```
 
-**One-time migration:** The public source snapshot originally placed its 74 modules directly in `lean/`. Before running Lake, use `./prepare-public-proof.ps1 -Migrate` to move those files, *without modifying their contents*, into `lean/GEMLANS/`. The script uses `git mv`, so Git records moves and retains file history.
+The Lean module namespace is `GEMLANS`; for example, `lean/GEMLANS/LeiRenAxisBridge.lean` is imported as `GEMLANS.LeiRenAxisBridge`. The manifest may not yet exist in every checkout; generate and commit it after validating a successful build.
 
-## Exact toolchain and dependencies
+## Toolchain and upstream dependencies
 
-- Lean: `leanprover/lean4:v4.34.0-rc2` (`lean-toolchain`).
-- Direct dependency: the [Predilytics-Inc/NavierStokesAndEuler](https://github.com/Predilytics-Inc/NavierStokesAndEuler) **public fork**, pinned in `lakefile.toml` to `f9e8bc5b38b6e212696e8a30e3e91517af887bbd`.
-- That fork requires `mathlib` and `Comparator` at `v4.34.0-rc2`, transitively through its Lake configuration. The actual transitive revisions must be recorded in the generated `lake-manifest.json`.
+- **Lean:** `leanprover/lean4:v4.34.0-rc2` (specified by `lean-toolchain`).
+- **Direct dependency:** [`Predilytics-Inc/NavierStokesAndEuler`](https://github.com/Predilytics-Inc/NavierStokesAndEuler), pinned by the current `lakefile.toml` to `f9e8bc5b38b6e212696e8a30e3e91517af887bbd`.
+- **Transitive dependencies:** Mathlib and Comparator, resolved by the upstream Lake configuration and recorded by Lake in `lake-manifest.json`.
 
-**Historical theorem-pin caveat:** Some original GEMLA theorems were built at earlier upstream commits, including `1c772028554abbe6ee9f04f8efe53b763e2d973f` (mixed-ratio) and `1bafe9eb4e8e638d30d9f84ea239b83cfa9ca407` (single-feature). The latest public fork commit above is appropriate as a **candidate unified dependency**, but **a fresh build of all 74 public modules has not been verified as part of this package**. A single manifest, even after generation, does not retrospectively prove every historical theorem was built at the same pin.
+Some historical proof records used earlier upstream revisions, including `1c772028554abbe6ee9f04f8efe53b763e2d973f` and `1bafe9eb4e8e638d30d9f84ea239b83cfa9ca407`. The current pin is the public repository's **candidate unified build dependency**. A single successful build under that pin should be recorded explicitly; historical build reports alone do not certify the entire current snapshot at this revision.
 
-## Reproduce the public snapshot (PowerShell)
+## Build and reproduce
 
-From the root of a **local clone** of this public repository, on a machine with `elan`/Lean, Lake and Git installed:
+Install Git and [elan](https://github.com/leanprover/elan), then run the following commands from the repository root in PowerShell:
 
 ```powershell
-# Inspect the planned file moves, then migrate the flat source layout once.
-Get-ChildItem .\lean -Filter *.lean -File | Measure-Object
-.\prepare-public-proof.ps1 -Migrate
+lake update
+if ($LASTEXITCODE -ne 0) { throw "Lake dependency resolution failed" }
 
-# Use the public pinned upstream dependency to resolve and lock all dependencies.
-.\prepare-public-proof.ps1 -GenerateManifest
-
-# Optional: obtain Mathlib caches if available for the pinned dependency version.
+# Optional: retrieve prebuilt Mathlib artifacts when available.
 lake exe cache get
 
-# Compile every module included by the library glob, not just one file.
-.\prepare-public-proof.ps1 -Build
-
-git status --short
+lake build
+if ($LASTEXITCODE -ne 0) { throw "Lean build failed" }
 ```
 
-If your private research project **already contains a verified** `lean-toolchain`, `lakefile.toml`, or `lake-manifest.json`, compare them rather than copying blindly. In particular, manifests from a *local path dependency* and the **Git dependency** in this public package are not interchangeable.
+After a successful build, commit `lake-manifest.json` so that reviewers can resolve the same dependency versions. Keep `lean-toolchain`, `lakefile.toml`, and `lake-manifest.json` together when reproducing a tagged or commit-specific release. If the full build fails, identify the mismatch before describing that revision as independently reproducible.
 
-On success, commit the regenerated manifest, source moves, and configuration together. If `lake build` fails, **do not describe this exact public snapshot as independently reproducible** until you identify the missing dependency, module path, or proof change.
+## Check theorem statements and axioms
 
-## Audit theorem assumptions
+A successful compilation checks proof terms against Lean's kernel **under the hypotheses expressed in the theorem statements**. It does not independently check the mathematical correspondence between an external paper and hypotheses introduced to represent that paper.
 
-A successful `lake build` demonstrates that the local kernel accepts the compiled terms under their stated assumptions. It does **not** certify the mathematical fidelity of an unformalized upstream paper. The Lei–Ren analytic statements are inputs/hypotheses to the conditional bridge, not Lean-verified consequences of a formalized full blow-up construction.
-
-Check the exact declarations in the source with `#print axioms`, for example:
+To audit representative declarations, create a file such as `AxiomAudit.lean` in the repository root:
 
 ```lean
 import GEMLANS.CorrectionsBridge
 import GEMLANS.LevelAverageBridge
 import GEMLANS.LeiRenAxisBridge
 
+#print GEMLANS.CorrectionsBridge.mixed_ratio_limit_actual_witness
 #print axioms GEMLANS.CorrectionsBridge.mixed_ratio_limit_actual_witness
+
+#print GEMLANS.LevelAverageBridge.selected_level_average
 #print axioms GEMLANS.LevelAverageBridge.selected_level_average
+
+#print GEMLANS.LeiRenAxisBridge.mixed_ratio_limit
 #print axioms GEMLANS.LeiRenAxisBridge.mixed_ratio_limit
+
+#print GEMLANS.LeiRenAxisBridge.mixed_ratio_limit_from_axis_field
+#print axioms GEMLANS.LeiRenAxisBridge.mixed_ratio_limit_from_axis_field
 ```
 
-The printed set is expected to contain only Lean standard axioms (`propext`, `Classical.choice`, `Quot.sound`) **when** the corresponding declaration has been compiled and audited. Note that `#print axioms` alone does not show which unformalized analytic hypotheses are arguments to a theorem; inspect its signature as well.
+Run:
 
-Avoid introducing `sorry`, `admit`, or new user-declared axioms into the publicly verified theorem chain.
+```powershell
+lake env lean AxiomAudit.lean
+if ($LASTEXITCODE -ne 0) { throw "Lean axiom audit failed" }
+```
 
-## Citations and rights
+The expected logical dependencies for the reported audited theorems are Lean's three standard axioms: `propext`, `Classical.choice`, and `Quot.sound`. Check the actual output for the chosen commit. An axiom listing is **not** a substitute for reviewing the types and assumptions of the theorems.
 
-- Original OpenAI mathematical/formalization source: [NavierStokesAndEuler](https://github.com/openai/NavierStokesAndEuler).
-- GEMLA's upstream fork: [Predilytics-Inc/NavierStokesAndEuler](https://github.com/Predilytics-Inc/NavierStokesAndEuler).
-- Lei–Ren simplified forced-NS construction: [arXiv:2611.41379](https://arxiv.org/abs/2611.41379).
-- Cite the paper, the applicable source/assumptions, and the **exact public repository commit SHA**.
+## Sources, citation, and rights
 
-See `LICENSE` for the repository owner's licensing choice. The included notice **does not grant an open-source license**; it may be replaced by an approved license if the rights holder wishes to authorize broader reuse.
+- Original formalized Navier–Stokes source: [OpenAI/NavierStokesAndEuler](https://github.com/openai/NavierStokesAndEuler).
+- Public upstream fork used by GEMLA: [Predilytics-Inc/NavierStokesAndEuler](https://github.com/Predilytics-Inc/NavierStokesAndEuler).
+- Lei and Ren, *A Simplified Proof of Finite-time Blowup of Navier–Stokes with Smooth Forcing*: [arXiv:2611.41379](https://arxiv.org/abs/2611.41379).
+
+When referencing a formal result, cite the appropriate scientific source, its exact Lean declaration, and the **full public commit SHA**. For the terms governing reuse, consult [LICENSE](LICENSE). The current rights-reserved notice makes the files publicly inspectable but **does not grant an open-source redistribution or modification license**.
