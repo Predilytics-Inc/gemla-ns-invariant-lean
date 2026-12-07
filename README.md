@@ -43,10 +43,10 @@ The Lean module namespace is `GEMLANS`; for example, `lean/GEMLANS/LeiRenAxisBri
 ## Toolchain and upstream dependencies
 
 - **Lean:** `leanprover/lean4:v4.34.0-rc2` (specified by `lean-toolchain`).
-- **Direct dependency:** [`Predilytics-Inc/NavierStokesAndEuler`](https://github.com/Predilytics-Inc/NavierStokesAndEuler), pinned by the current `lakefile.toml` to `f9e8bc5b38b6e212696e8a30e3e91517af887bbd`.
+- **Direct dependency:** [`Predilytics-Inc/NavierStokesAndEuler`](https://github.com/Predilytics-Inc/NavierStokesAndEuler), pinned by `lakefile.toml` to `1bafe9eb4e8e638d30d9f84ea239b83cfa9ca407`, the fork's `main`.
 - **Transitive dependencies:** Mathlib and Comparator, resolved by the upstream Lake configuration and recorded by Lake in `lake-manifest.json`.
 
-Some historical proof records used earlier upstream revisions, including `1c772028554abbe6ee9f04f8efe53b763e2d973f` and `1bafe9eb4e8e638d30d9f84ea239b83cfa9ca407`. The current pin is the public repository's **candidate unified build dependency**. A single successful build under that pin should be recorded explicitly; historical build reports alone do not certify the entire current snapshot at this revision.
+The pinned revision is the original base `f9e8bc5b38b6e212696e8a30e3e91517af887bbd` plus two project-authored commits: `1c772028554abbe6ee9f04f8efe53b763e2d973f` adds the field `NominalConeAssembly.Certificate.scale_stable`, and `1bafe9eb4e8e638d30d9f84ea239b83cfa9ca407` exports `ModulatedProfileAssembly.Witness.amplitude_close`. `CorrectionsBridge`, `ScaleCertificateBridge` and `ActualBoxBridge` use these fields, so these three modules and the seven that depend on them require this revision. All three upstream revisions use the same Lean toolchain and the same Mathlib commit (`85e3a25`). The historical proof records used `1c77202` for the mixed-ratio theorem and `1bafe9e` for the single-feature and level-average theorems. The commit that adds `lake-manifest.json` records a full `lake build` under this pin.
 
 ## Build and reproduce
 

@@ -1,4 +1,5 @@
-# Public source mirror. This is a candidate unified dependency pin.
+# Public source mirror. NavierStokesAndEuler is pinned to 1bafe9e: the base f9e8bc5 plus the two
+# project-authored commits that add Certificate.scale_stable (1c77202) and Witness.amplitude_close (1bafe9e).
 # Source files must be at lean/GEMLANS/*.lean for imports GEMLANS.*.
 name = "GEMLANSProofArchive"
 version = "0.1.0"
@@ -7,7 +8,7 @@ defaultTargets = ["GEMLANS"]
 [[require]]
 name = "NavierStokesAndEuler"
 git = "https://github.com/Predilytics-Inc/NavierStokesAndEuler.git"
-rev = "f9e8bc5b38b6e212696e8a30e3e91517af887bbd"
+rev = "1bafe9eb4e8e638d30d9f84ea239b83cfa9ca407"
 
 [[lean_lib]]
 name = "GEMLANS"
