@@ -1,0 +1,5 @@
+# Generated Lean/Lake build artifacts (do not ignore lake-manifest.json)
+.lake/
+*.olean
+*.ilean
+*.trace
