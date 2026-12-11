@@ -3,7 +3,7 @@
 This public repository contains Lean 4 formalizations developed in the **GEMLA Navier–Stokes transport-invariant research program** and maintained by **Predilytics Inc.** The source files are provided for mathematical inspection, theorem-level auditing, and reproducibility testing.
 
 **Repository:** [Predilytics-Inc/gemla-ns-invariant-lean](https://github.com/Predilytics-Inc/gemla-ns-invariant-lean)  
-**Source snapshot:** 77 Lean modules in `lean/GEMLANS/` (December 2026). For reproducible citations, use the exact Git commit rather than the moving `main` branch.
+**Source snapshot:** 78 Lean modules in `lean/GEMLANS/` (December 2026). For reproducible citations, use the exact Git commit rather than the moving `main` branch.
 
 ## Mathematical scope
 
